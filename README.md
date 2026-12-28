@@ -2,9 +2,9 @@
 
 # Gaspar Lazarte
 
-![Typing](https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&duration=3500&pause=1200&color=7EE787&width=560&lines=Backend+developer+%7C+Java+21+%2B+Spring+Boot;Arquitectura+as%C3%ADncrona+%7C+RabbitMQ;ORM+desde+cero+%7C+Open+source)
+![Typing](https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&duration=3500&pause=1200&color=7EE787&width=560&lines=Backend+developer+%7C+Java+21+%2B+Spring+Boot;AI+Engineering+%7C+Evals+de+prompts;Arquitectura+as%C3%ADncrona+%7C+RabbitMQ;Open+source+%7C+JVM-MCP)
 
-Desarrollador backend en formación · Estudiante de Analista Programador · En búsqueda de mi primera experiencia profesional
+Desarrollador backend · Estudiante de Analista Programador · En búsqueda de mi primera experiencia profesional
 
 [![GitHub stats](https://github-readme-stats.vercel.app/api?username=gaspi-39&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=false)](https://github.com/gaspi-39)
 [![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=gaspi-39&layout=compact&theme=tokyonight)](https://github.com/gaspi-39)
@@ -15,9 +15,9 @@ Desarrollador backend en formación · Estudiante de Analista Programador · En 
 
 ## Sobre mí
 
-Me especializo en desarrollo backend con **Java y Spring Boot**, estoy trabajando en arquitectura asíncrona, persistencia y diseño de APIs. Actualmente consolido bases sólidas mientras aprendo a trabajar en equipo y a aplicar buenas prácticas: pruebas, reflexión y entender el _por qué_ detrás de cada herramienta.
+Me especializo en desarrollo backend con **Java y Spring Boot**, trabajando en arquitectura asíncrona, persistencia, diseño de APIs y AI Engineering aplicado a sistemas reales. Consolido bases sólidas mientras aplico buenas prácticas: pruebas, reflexión y entender el por qué detrás de cada herramienta.
 
-Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí salió mi mini ORM. Hoy canalizo eso en sistemas con colas, reintentos y estados persistentes, y aporto a proyectos open source del ecosistema Java.
+Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí salió mi mini ORM. Hoy canalizo eso en sistemas con colas, reintentos y estados persistentes, en un pipeline de evaluación de prompts con salidas validadas, y aporto a proyectos open source del ecosistema Java.
 
 ---
 
@@ -31,10 +31,6 @@ Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí
 
 <img src="https://img.shields.io/badge/Java%2021-007396?style=flat-square&logo=openjdk&logoColor=white" title="Java 21 — lenguaje principal" alt="Java 21">
 <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" title="Spring Boot 3.5" alt="Spring Boot">
-<img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" title="Node.js" alt="Node.js">
-<img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" title="Express" alt="Express">
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" title="TypeScript" alt="TypeScript">
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" title="JavaScript" alt="JavaScript">
 
 </details>
 
@@ -43,8 +39,6 @@ Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí
 <br>
 
 <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" title="PostgreSQL" alt="PostgreSQL">
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" title="MySQL" alt="MySQL">
-<img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" title="SQLite" alt="SQLite">
 <img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white" title="RabbitMQ — colas, DLX y delayed exchange" alt="RabbitMQ">
 
 </details>
@@ -57,13 +51,23 @@ Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí
 <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" title="Docker y Docker Compose" alt="Docker">
 <img src="https://img.shields.io/badge/JUnit-25A162?style=flat-square&logo=junit5&logoColor=white" title="JUnit — tests unitarios" alt="JUnit">
 <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" title="Git y pull requests" alt="Git">
-<img src="https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white" title="Markdown" alt="Markdown">
 
 </details>
 
 ---
 
 ## Proyectos recientes
+
+### desk-help-ai — [desk-help-ai](https://github.com/gaspi-39/desk-help-ai)
+
+Aplicación de **AI Engineering** en Java que convierte mensajes de leads en tickets estructurados (`LeadTicket`) con salida validada por JSON Schema, y un pipeline de evaluación reproducible para iterar sobre prompts sin adivinar.
+
+- **Extracción validada**: llama a un endpoint compatible con OpenAI, valida la respuesta contra un schema y reglas de negocio, y captura latencia y tokens.
+- **Pipeline de evals**: modos `eval`, `score`, `report` y `compare` sobre `evals/cases.jsonl`, con pass rate, desglose por categoría y campo, latencia p50/p95 y detección de regresiones entre corridas.
+- **Scoring con embeddings locales**: compara `serviceInterested` por similitud coseno con `embeddinggemma` en Ollama en vez de exigir coincidencia exacta.
+- **Iteración guiada por evidencia**: diagnosticar los fallos caso por caso (scorer, dataset y prompt) permitió subir el pass rate de `0.37` a `0.9` sin cambiar el modelo.
+
+[Ver código](https://github.com/gaspi-39/desk-help-ai)
 
 ### Async Task Processor — [queue-task-processor](https://github.com/gaspi-39/queue-task-processor)
 
@@ -99,26 +103,13 @@ Servidor MCP en Java 21 que expone memoria, threads, beans de Spring y pools Hik
 
 ---
 
-## Estado actual
+## Forma de trabajar
 
-- [x] API REST con persistencia y lógica de negocio
-- [x] Worker asíncrono con colas, reintentos y DLQ
-- [x] ORM propio con reflexión y tests
-- [x] Primeros PRs mergeados en open source
-- [ ] Documentar decisiones de arquitectura del procesador de tareas
-- [ ] Sumar tests de integración con Testcontainers
-
-<details>
-<summary> Otros proyectos</summary>
-<br>
-
-- [impostor](https://github.com/gaspi-39/impostor) — API para jugar al impostor con amigos.
-- [booking-system](https://github.com/gaspi-39/booking-system) — sistema de gestión de reservas.
-- [veterinaria-api](https://github.com/gaspi-39/veterinaria-api) — API REST para una clínica veterinaria.
-- [sistema-numerico](https://github.com/gaspi-39/sistema-numerico) — operaciones con cadenas numéricas usando POO en PHP.
-- [iglesia-live](https://github.com/gaspi-39/iglesia-live) — monitor web de secuencias en Lua.
-
-</details>
+- **Construyo desde cero para entender el por qué**, no solo para que compile: el mini ORM y el procesador asíncrono nacieron de esa idea.
+- **Verificación end-to-end antes de dar algo por terminado**: levanto el sistema con Docker y valido en vivo con `curl`, `psql` y la UI del broker, no solo con el build verde.
+- **TDD y tests antes que el código** cuando el contrato está en juego; prefiero un test de round-trip antes que tests de mitad.
+- **Sprints cortas con una fuente de verdad**: una nota por proyecto, un ítem por vez, tildado recién cuando está verificado.
+- **Conventional Commits** en inglés, un commit por bloque, y ramas `feature/`, `fix/`, `hotfix/` vía pull requests.
 
 ---
 
