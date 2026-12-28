@@ -31,6 +31,9 @@ Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí
 
 <img src="https://img.shields.io/badge/Java%2021-007396?style=flat-square&logo=openjdk&logoColor=white" title="Java 21 — lenguaje principal" alt="Java 21">
 <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" title="Spring Boot 3.5" alt="Spring Boot">
+<img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" title="Node.js" alt="Node.js">
+<img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" title="Express" alt="Express">
+<img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" title="NestJS" alt="NestJS">
 
 </details>
 
@@ -39,6 +42,7 @@ Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí
 <br>
 
 <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" title="PostgreSQL" alt="PostgreSQL">
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" title="MySQL" alt="MySQL">
 <img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white" title="RabbitMQ — colas, DLX y delayed exchange" alt="RabbitMQ">
 
 </details>
@@ -49,6 +53,8 @@ Prefiero construir desde cero para comprender cómo funcionan las cosas: de ahí
 
 <img src="https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white" title="Maven" alt="Maven">
 <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" title="Docker y Docker Compose" alt="Docker">
+<img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" title="Linux / GNU" alt="Linux">
+<img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white" title="Bash" alt="Bash">
 <img src="https://img.shields.io/badge/JUnit-25A162?style=flat-square&logo=junit5&logoColor=white" title="JUnit — tests unitarios" alt="JUnit">
 <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" title="Git y pull requests" alt="Git">
 
@@ -81,6 +87,17 @@ API que recibe tareas pesadas, las encola y las procesa con workers en backgroun
 
 [Ver código](https://github.com/gaspi-39/queue-task-processor) · [Arquitectura y ejemplos](https://github.com/gaspi-39/queue-task-processor#readme)
 
+### csv-batch-importer — [csv-batch-importer](https://github.com/gaspi-39/csv-batch-importer)
+
+Job batch que lee un CSV finito, filtra filas inválidas y escribe en PostgreSQL por chunks, con foco en idempotencia y tolerancia a fallos.
+
+- **Java 21 + Spring Boot 4.2 / Spring Batch 6.1**, Spring Data JPA y PostgreSQL levantado con Docker Compose.
+- `FlatFileItemReader` → `ItemProcessor` (descarta filas sin `externalId`) → `ItemWriter` con `chunk(100)` y `JobRepository` JDBC (tablas `BATCH_*`).
+- **Idempotencia basada en la DB**: `UNIQUE (external_id)` + upsert `ON CONFLICT DO NOTHING`, sin estado externo; el checkpoint del job lo guarda Spring Batch.
+- Verificado end-to-end en vivo: con 6 filas (1 inválida), el job termina `COMPLETED`, carga 5 filas y registra `filter_count=1`.
+
+[Ver código](https://github.com/gaspi-39/csv-batch-importer)
+
 ### mini-orm — [mini-orm](https://github.com/gaspi-39/mini-orm)
 
 ORM escrito desde cero para entender cómo funciona Hibernate y afianzar programación orientada a objetos.
@@ -110,6 +127,7 @@ Servidor MCP en Java 21 que expone memoria, threads, beans de Spring y pools Hik
 - **TDD y tests antes que el código** cuando el contrato está en juego; prefiero un test de round-trip antes que tests de mitad.
 - **Sprints cortas con una fuente de verdad**: una nota por proyecto, un ítem por vez, tildado recién cuando está verificado.
 - **Conventional Commits** en inglés, un commit por bloque, y ramas `feature/`, `fix/`, `hotfix/` vía pull requests.
+- **Análisis funcional antes de programar**: definí arquitectura, modelo de datos (ERD), contrato REST (OpenAPI 3) y plan de sprints para un sistema de seguimiento de hábitos.
 
 ---
 
